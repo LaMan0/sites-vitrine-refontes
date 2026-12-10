@@ -2126,6 +2126,30 @@ blockquote {
   margin: 0;
 }
 
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom a:hover {
+  color: var(--orange);
+}
+
+.legal-page {
+  max-width: 900px;
+}
+
+.legal-page h2 {
+  margin-top: 2.2rem;
+}
+
+.legal-page p,
+.legal-page li {
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
