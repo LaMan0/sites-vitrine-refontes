@@ -1,25 +1,32 @@
 #!/usr/bin/env bash
-# Surveille les fichiers et publie chaque modification sur GitHub Pages.
+# Surveille les fichiers et publie les modifications sur GitHub Pages.
 set -uo pipefail
 cd "$(dirname "$0")"
+source ./lib-publication.sh
 
-echo "Surveillance active. Les modifications seront publiées automatiquement."
-while true; do
-  sleep 20
-  if [ -n "$(git status --porcelain)" ]; then
-    sleep 5
-    if [ -z "$(git status --porcelain)" ]; then
-      continue
+INTERVALLE="${INTERVALLE:-400}"
+
+publier_maintenant() {
+  (
+    if ! publication_verrou; then
+      echo "[$(date '+%H:%M:%S')] Publication déjà en cours."
+      exit 0
     fi
-    git add -A
-    git commit -m "Mise à jour automatique du $(date '+%d/%m/%Y à %H:%M')" >/dev/null 2>&1 || true
-  fi
-
-  if [ "$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)" -gt 0 ]; then
-    if GIT_TERMINAL_PROMPT=0 git push origin main >/dev/null 2>&1; then
+    if publication_executer "Mise à jour automatique du $(date '+%d/%m/%Y à %H:%M')"; then
       echo "[$(date '+%H:%M:%S')] Modification publiée."
     else
-      echo "[$(date '+%H:%M:%S')] Envoi impossible. La modification reste locale et sera réessayée."
+      echo "[$(date '+%H:%M:%S')] Publication en attente. Nouvel essai au prochain cycle."
+    fi
+  )
+}
+
+echo "Surveillance active. Vérification toutes les ${INTERVALLE} secondes."
+while true; do
+  sleep "$INTERVALLE"
+  if publication_a_des_changements || publication_a_publier; then
+    sleep 10
+    if publication_a_des_changements || publication_a_publier; then
+      publier_maintenant
     fi
   fi
 done

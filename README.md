@@ -21,7 +21,7 @@ Les sites sont publiés sur GitHub Pages :
 - AEMN Industrie : https://laman0.github.io/sites-vitrine-refontes/aemn-industrie/
 - Lomacy Industries : https://laman0.github.io/sites-vitrine-refontes/lomacy-industries/
 
-Le dossier `refontes/` est un dépôt Git relié à GitHub. GitHub Pages reconstruit les sites à chaque envoi sur la branche `main`, en une à deux minutes.
+Le dossier publié est un dépôt Git relié à GitHub. GitHub Pages reconstruit les sites à chaque envoi sur la branche `main`, en une à deux minutes.
 
 Pour voir les sites sur cet ordinateur :
 
@@ -39,21 +39,25 @@ Les formulaires de contact de Morel et de Lomacy utilisent `mailto:` : ils ouvre
 
 ## Mettre à jour les sites en ligne
 
-Pour publier les modifications une fois :
+Publication immédiate :
 
 ```bash
-./publier.sh
+bash publier.sh
 ```
 
-Pour publier automatiquement après chaque modification :
+Publication automatique :
 
 ```bash
-./surveiller.sh
+bash surveiller.sh
 ```
 
-Le script de surveillance vérifie les changements toutes les 20 secondes. Il crée un commit et l'envoie sur GitHub. Les sites en ligne sont ensuite reconstruits automatiquement. Le dossier `_sources/` est exclu du dépôt.
+Le script de surveillance vérifie les changements et publie au maximum une fois toutes les 6 minutes 40. Cette limite évite de dépasser la limite souple de 10 reconstructions par heure de GitHub Pages. Pour publier tout de suite, utilise `bash publier.sh`.
 
-## Avant mise en ligne
+La surveillance tourne tant que Freebuff et l'ordinateur restent ouverts. Après un redémarrage, relance `bash surveiller.sh`. Un seul envoi peut être en cours à la fois. En cas d'échec réseau, la modification reste locale et la publication est retentée au cycle suivant.
+
+Le dépôt GitHub est public. Les pages portent `<meta name="robots" content="noindex, nofollow">` et un fichier `robots.txt` demande aux robots de ne pas indexer l'aperçu. Ce sont des aperçus, pas les sites officiels. Retire ces protections avant une mise en production sur le domaine du client. Le dossier `_sources/` est exclu du dépôt.
+
+## Avant une mise en production
 
 - Faire valider par chaque entreprise l'adresse du siège, les mentions légales et l'adresse e-mail de contact.
 - Remplacer les formulaires `mailto:` par le service de formulaire retenu par le client si un envoi direct est nécessaire.

@@ -1,3 +1,15 @@
 _sources/
+.env
+.env.*
+*.log
+*.bak
+*.tmp
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+.publication.lock/
 .DS_Store
 Thumbs.db
