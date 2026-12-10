@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refontes de sites vitrines — 4 entreprises</title>
+  <meta name="description" content="Les quatre refontes de sites vitrines réalisées pour SNT Performance, Morel et Compagnie, AEMN Industrie et Lomacy Industries.">
+  <style>
+    :root {
+      --ink: #161b22;
+      --muted: #5a6472;
+      --line: #dfe4ea;
+      --paper: #f5f6f8;
+      --white: #ffffff;
+      --accent: #1f5f8b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    header { background: var(--ink); color: #fff; padding: 4.5rem 0 4rem; }
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: #9fc3dc;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
+    header p { max-width: 62ch; margin: 0; color: #c7d2dc; font-size: 1.05rem; }
+    main { padding: 3.5rem 0 4.5rem; }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+    .intro h2 { margin: 0; font-size: 1.35rem; }
+    .intro p { max-width: 58ch; margin: 0; color: var(--muted); font-size: .95rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem 1.7rem 1.4rem;
+      box-shadow: 0 1px 0 rgba(22, 27, 34, .03);
+    }
+    .card .sector {
+      margin: 0 0 .55rem;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .card h3 { margin: 0 0 .55rem; font-size: 1.35rem; }
+    .card address { margin: 0 0 1rem; color: var(--muted); font-size: .92rem; font-style: normal; }
+    .card .meta { margin: 0 0 1.3rem; color: var(--muted); font-size: .87rem; }
+    .card .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 42px;
+      padding: .55rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn:hover { background: #2a3440; }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn.secondary:hover { background: #eef1f4; }
+    a:focus-visible { outline: 3px solid #7fb3d5; outline-offset: 3px; }
+    footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--muted); font-size: .85rem; }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .intro { display: block; }
+      .intro p { margin-top: .6rem; }
+      header { padding: 3rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Sites vitrines statiques</p>
+      <h1>Quatre refontes, quatre univers.</h1>
+      <p>Chaque entreprise a son propre dossier et son propre site. Les contenus, les coordonnées et les images viennent des sites d'origine. Aucune base de données, aucun paiement, aucun espace client.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h2>Les sites</h2>
+      <p>Ouvre un site pour le parcourir. Les quatre projets sont autonomes : ils peuvent être hébergés séparément, sur le nom de domaine de chaque entreprise.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <p class="sector">Nettoyage et travaux spéciaux</p>
+        <h3>SNT Performance</h3>
+        <address>313 route de Lille, 59230 Saint-Amand-les-Eaux</address>
+        <p class="meta">9 pages · 38 images · 2 agences · contact@sntperformance.com</p>
+        <div class="actions">
+          <a class="btn" href="snt-performance/index.html">Voir le site</a>
+          <a class="btn secondary" href="mailto:contact@sntperformance.com">Contacter</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="sector">Couverture, étanchéité, plomberie, chauffage</p>
+        <h3>Morel et Compagnie</h3>
+        <address>Thiais, Val-de-Marne</address>
+        <p class="meta">8 pages · 64 images · depuis 1968 · entreprise@ste-morel.fr</p>
+        <div class="actions">
+          <a class="btn" href="morel-et-compagnie/index.html">Voir le site</a>
+          <a class="btn secondary" href="mailto:entreprise@ste-morel.fr">Contacter</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="sector">Chaudronnerie, mécano-soudure, tuyauterie</p>
+        <h3>AEMN Industrie</h3>
+        <address>ZA des Petites Landes, 44360 Cordemais</address>
+        <p class="meta">11 pages · 19 images · depuis 1987 · aemn44@wanadoo.fr</p>
+        <div class="actions">
+          <a class="btn" href="aemn-industrie/index.html">Voir le site</a>
+          <a class="btn secondary" href="mailto:aemn44@wanadoo.fr">Contacter</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="sector">Découpe et emboutissage de précision</p>
+        <h3>Lomacy Industries</h3>
+        <address>275 rue Fontaines, 74130 Vougy</address>
+        <p class="meta">8 pages · 60 images · depuis 1977 · a.bouchot@lomacy.com</p>
+        <div class="actions">
+          <a class="btn" href="lomacy-industries/index.html">Voir le site</a>
+          <a class="btn secondary" href="mailto:a.bouchot@lomacy.com">Contacter</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Refontes réalisées à partir des sites publics des quatre entreprises. Les marques et les images restent la propriété de leurs titulaires.</p>
+    </div>
+  </footer>
+</body>
+</html>
