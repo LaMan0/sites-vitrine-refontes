@@ -53,7 +53,7 @@ bash surveiller.sh
 
 Le script de surveillance vérifie les changements et publie au maximum une fois toutes les 6 minutes 40. Cette limite évite de dépasser la limite souple de 10 reconstructions par heure de GitHub Pages. Pour publier tout de suite, utilise `bash publier.sh`.
 
-La surveillance tourne tant que Freebuff et l'ordinateur restent ouverts. Après un redémarrage, relance `bash surveiller.sh`. Un seul envoi peut être en cours à la fois. En cas d'échec réseau, la modification reste locale et la publication est retentée au cycle suivant.
+La surveillance tourne tant que Freebuff et l'ordinateur restent ouverts. Après un redémarrage, relance `bash surveiller.sh`. Pour l'arrêter, ferme Freebuff ou arrête le processus. Un seul envoi peut être en cours à la fois. En cas d'échec réseau, la modification reste locale et la publication est retentée au cycle suivant.
 
 Le dépôt GitHub est public. Les pages portent `<meta name="robots" content="noindex, nofollow">` et un fichier `robots.txt` demande aux robots de ne pas indexer l'aperçu. Ce sont des aperçus, pas les sites officiels. Retire ces protections avant une mise en production sur le domaine du client. Le dossier `_sources/` est exclu du dépôt.
 
