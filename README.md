@@ -13,19 +13,45 @@ Chaque dossier est un site statique autonome : `index.html`, pages HTML, `assets
 
 ## Voir les sites
 
-À la racine du projet :
+Les sites sont publiés sur GitHub Pages :
+
+- Accueil : https://laman0.github.io/sites-vitrine-refontes/
+- SNT Performance : https://laman0.github.io/sites-vitrine-refontes/snt-performance/
+- Morel et Compagnie : https://laman0.github.io/sites-vitrine-refontes/morel-et-compagnie/
+- AEMN Industrie : https://laman0.github.io/sites-vitrine-refontes/aemn-industrie/
+- Lomacy Industries : https://laman0.github.io/sites-vitrine-refontes/lomacy-industries/
+
+Le dossier `refontes/` est un dépôt Git relié à GitHub. GitHub Pages reconstruit les sites à chaque envoi sur la branche `main`, en une à deux minutes.
+
+Pour voir les sites sur cet ordinateur :
 
 ```bash
 php -S 127.0.0.1:8100 -t refontes
 ```
 
-Puis ouvrir `http://127.0.0.1:8100/`. La page d'accueil liste les quatre sites.
+Puis ouvrir `http://127.0.0.1:8100/`.
 
 ## Contenus
 
 Les textes, coordonnées, liens, formulaires et images viennent des sites d'origine. Les copies de travail des pages et des images sont dans `_sources/` (hors livraison). Les images des sites finaux sont optimisées, jamais remplacées par des banques d'images.
 
 Les formulaires de contact de Morel et de Lomacy utilisent `mailto:` : ils ouvrent le logiciel de messagerie du visiteur. Aucun envoi serveur n'est simulé. SNT et AEMN n'ont pas de formulaire, comme leurs sites d'origine.
+
+## Mettre à jour les sites en ligne
+
+Pour publier les modifications une fois :
+
+```bash
+./publier.sh
+```
+
+Pour publier automatiquement après chaque modification :
+
+```bash
+./surveiller.sh
+```
+
+Le script de surveillance vérifie les changements toutes les 20 secondes. Il crée un commit et l'envoie sur GitHub. Les sites en ligne sont ensuite reconstruits automatiquement. Le dossier `_sources/` est exclu du dépôt.
 
 ## Avant mise en ligne
 
