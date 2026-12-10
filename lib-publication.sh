@@ -6,7 +6,7 @@ publication_verrou() {
   local pid
   if mkdir "$lock" 2>/dev/null; then
     echo $$ > "$lock/pid"
-    trap 'rm -rf "$lock"' EXIT
+    trap 'rm -rf ".publication.lock"' EXIT
     return 0
   fi
   pid="$(cat "$lock/pid" 2>/dev/null || true)"
@@ -16,7 +16,7 @@ publication_verrou() {
   rm -rf "$lock"
   mkdir "$lock" 2>/dev/null || return 1
   echo $$ > "$lock/pid"
-  trap 'rm -rf "$lock"' EXIT
+  trap 'rm -rf ".publication.lock"' EXIT
   return 0
 }
 
